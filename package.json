@@ -1,0 +1,23 @@
+{
+  "name": "zyrev-ideologymeter",
+  "version": "0.1.0",
+  "description": "Bot de Discord para registrar, investigar, clasificar y administrar ideologias politicas usando Ollama local.",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "deploy": "node src/deploy-commands.js",
+    "deploy:commands": "node src/deploy-commands.js",
+    "deploy:global": "node src/deploy-commands.js --global",
+    "backup": "bash deploy/backup-data.sh",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0",
+    "dotenv": "^16.4.7",
+    "zod": "^4.6.7"
+  }
+}

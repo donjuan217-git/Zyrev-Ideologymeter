@@ -1,0 +1,22 @@
+# Servicio systemd oneshot para generar copias de seguridad seguras de data/*.json.
+# Instalar en: /etc/systemd/system/discordbot-backup.service
+
+[Unit]
+Description=Zyrev-Ideologymeter JSON Data Backup
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=discordbot
+Group=discordbot
+WorkingDirectory=/opt/zyrev-ideologymeter
+Environment="DATA_DIR=/opt/zyrev-ideologymeter/data"
+Environment="BACKUP_DIR=/opt/zyrev-ideologymeter/backups"
+Environment="MAX_BACKUPS=14"
+Environment="RETENTION_DAYS=30"
+ExecStart=/bin/bash /opt/zyrev-ideologymeter/deploy/backup-data.sh
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/zyrev-ideologymeter/backups

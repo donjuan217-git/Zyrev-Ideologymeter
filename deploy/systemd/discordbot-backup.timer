@@ -1,0 +1,13 @@
+# Temporizador diario para ejecutar discordbot-backup.service automaticamente.
+# Instalar en: /etc/systemd/system/discordbot-backup.timer
+
+[Unit]
+Description=Daily Backup Timer for Zyrev-Ideologymeter
+
+[Timer]
+OnCalendar=daily
+RandomizedDelaySec=10m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

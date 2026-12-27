@@ -1,0 +1,38 @@
+# Servicio systemd para el bot de Discord Zyrev-Ideologymeter.
+# Instalar en: /etc/systemd/system/discordbot.service
+# Nota: utiliza Wants= (no Requires=) para que el bot siga funcionando si Ollama cae temporalmente.
+
+[Unit]
+Description=Zyrev-Ideologymeter Discord Bot
+After=network-online.target ollama.service
+Wants=network-online.target ollama.service
+
+[Service]
+Type=simple
+# Usuario dedicado sin privilegios de root
+User=discordbot
+Group=discordbot
+WorkingDirectory=/opt/zyrev-ideologymeter
+EnvironmentFile=/opt/zyrev-ideologymeter/.env
+ExecStart=/usr/bin/node src/index.js
+Restart=on-failure
+RestartSec=10
+
+# Limite conservador de memoria para reservar la mayor parte de la RAM a Ollama y al sistema
+MemoryMax=1G
+TimeoutStopSec=20
+
+# Salida centralizada en journald
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=discordbot
+
+# Endurecimiento de seguridad y aislamiento de archivos
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/zyrev-ideologymeter/data
+
+[Install]
+WantedBy=multi-user.target
