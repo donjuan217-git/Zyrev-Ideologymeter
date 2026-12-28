@@ -15,6 +15,7 @@ Bot de Discord desarrollado con **Node.js (ES Modules)**, **Discord.js 14** e in
 
 ## Comandos principales
 
+```
 # Instalar dependencias
 npm install
 
@@ -32,3 +33,4 @@ npm run backup
 
 # Ejecutar la suite completa de pruebas unitarias, funcionales y de seguridad
 npm test
+```
